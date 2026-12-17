@@ -6,3 +6,4 @@
 .*.d
 Module.symvers
 modules.order
+/cam_generated_h

@@ -85,6 +85,7 @@ ccflags-y += -I$(CAMERA_KERNEL_ROOT)/../securemsm-kernel/include/
 
 # After creating lists, add content of 'ccflags-m' variable to 'ccflags-y' one.
 ccflags-y += ${ccflags-m}
+ccflags-y += -Wno-missing-prototypes
 
 camera-y := \
 	drivers/cam_req_mgr/cam_req_mgr_core.o \
