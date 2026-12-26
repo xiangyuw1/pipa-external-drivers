@@ -10,12 +10,8 @@ On December 22, 2026 the clean build and cached build produced SHA-256 `c6620177
 
 `--test` stages files under `/data/local/tmp/pipa-c2-check`, checks hashes and runs both binaries with a process-local library path. The HEVC test calls the new library's parser. The smoke test constructs `DecodeInterface` with synthetic profiles. Both original and new component stores returned `C2_NOT_FOUND` for HEVC in the shell environment. Verify the live service's profile 4096 and actual playback separately. The scripts leave the installed vendor library and services untouched.
 
-## Temporary live trial
+## Optional deployment
 
-From `v4l2_codec2/standalone` run `bash trial.sh check`. This queries the running service's library mapping and uses a temporary Java probe to print HEVC profiles. The baseline on this device was `[1, 2]`. The probe needs a JDK and Android SDK platform 36 with build-tools 36.0.0. Root must share the init mount namespace. The trial is pinned to the device, ROM and hashes above.
-
-Stop playback, recording and calls. Keep ADB connected. Run `bash trial.sh apply` only when ready to interrupt media services. This makes a read-only tmpfs copy, verifies its hash, bind mounts just the file and restarts the Codec2 HAL and media service. It leaves the installed extractor and boot configuration unchanged. The script attempts rollback on service refresh failure or a failed post-switch profile check. A disconnected host or a later crash may still require manual recovery.
-
-Run `bash trial.sh check` again. Look for `Temporary decoder` and profile `4096` on the non-secure decoder. Compare secure profiles if listed. Reopen the player and follow the playback checks in `../HDR10-TODO.md`.
-
-Run `bash trial.sh rollback` to unmount and refresh the services, then `bash trial.sh check` to confirm `Stock decoder` and the baseline profiles. If ADB or the services fail, reboot the tablet. The trial has no boot hook. Do not rerun the extractor installer or change its stock allowlist during the trial.
+The live trial scripts and Java profile probe now live in `pipa-hdr/tools/trial/codec2/`.
+Use that repository's trial instructions for service restarts and rollback.
+See [HDR integration](../../docs/HDR.md) for the layout and build inputs.

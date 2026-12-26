@@ -1,6 +1,0 @@
-id=pipa_hdr_gpu
-name=Pipa HDR GPU output (PQ video)
-version=1.0
-versionCode=1
-author=Pipa local build
-description=Temporary NATIVE output for GPU-composed PQ SurfaceView video on pipa OS4.0.8.0. Requires existing HDR decoder and brightness support.
